@@ -6,18 +6,17 @@ import time
 # Ensure root is in path so we can import src modules
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from src import main as processing_main
-from src.api.main import app
-
 def start_api():
     """Starts the Uvicorn API server."""
     import uvicorn
+    from src.api.main import app
     print("🚀 Starting API Server on port 8000...")
     # workers=1 ensures we don't spawn more processes implicitly unless configured
     uvicorn.run(app, host="0.0.0.0", port=8000, log_level="info", workers=1)
 
 def start_processing():
     """Starts the Computer Vision Processing Loop."""
+    from src import main as processing_main
     print("🚀 Starting Computer Vision Processing...")
     try:
         processing_main.main()
