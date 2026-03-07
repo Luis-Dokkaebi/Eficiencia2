@@ -1,5 +1,4 @@
 # -*- mode: python ; coding: utf-8 -*-
-
 from PyInstaller.utils.hooks import collect_submodules, collect_data_files
 import sys
 import os
@@ -35,12 +34,12 @@ except Exception as e:
 
 # Data files to include
 datas = [
-    ('models/yolov8/yolov8n.pt', 'models/yolov8'),
-    ('yolov8n.pt', '.'),
-    ('data/zonas/zonas.json', 'data/zonas'),
+    # Mapeamos el modelo desde la raíz hacia la carpeta que espera el código para evitar duplicados y errores
+    ('yolov8n.pt', 'models/yolov8'), 
     ('.env.example', '.'),
-    ('.env', '.'),
     ('src/detection', 'src/detection'),
+    ('data/zonas/zonas.json', 'data/zonas'),
+    ('.env', '.'),
 ]
 
 a = Analysis(
@@ -58,6 +57,7 @@ a = Analysis(
     cipher=block_cipher,
     noarchive=False,
 )
+
 pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
 
 # Single Executable Mode
@@ -75,7 +75,7 @@ exe = EXE(
     upx=True,
     upx_exclude=[],
     runtime_tmpdir=None,
-    console=True,
+    console=True, # Mantenemos la consola activa para depurar
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,
