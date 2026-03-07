@@ -36,7 +36,10 @@ except Exception as e:
 # Data files to include
 datas = [
     ('models/yolov8/yolov8n.pt', 'models/yolov8'),
+    ('yolov8n.pt', '.'),
+    ('data/zonas/zonas.json', 'data/zonas'),
     ('.env.example', '.'),
+    ('.env', '.'),
     ('src/detection', 'src/detection'),
 ]
 
