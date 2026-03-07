@@ -12,9 +12,7 @@ def main():
 
     # Crea el detector con ruta al modelo y zonas
     detector = PeopleDetector(
-        source=source,
-        zonas_path="data/zonas/zonas.json",
-        model_path="yolov8n.pt"  # Se descarga automáticamente si no lo tienes
+        source=source
     )
 
     detector.run()

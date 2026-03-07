@@ -2,10 +2,17 @@ import cv2
 import os
 import json
 from ultralytics import YOLO
+from src.paths import get_bundled_resource_path
 
 class PeopleDetector:
-    def __init__(self, source=0, zonas_path="data/zonas/zonas.json", model_path="yolov8n.pt"):
+    def __init__(self, source=0, zonas_path=None, model_path=None):
         self.source = source  # 0 para webcam, o URL de cámara IP
+
+        if model_path is None:
+            model_path = get_bundled_resource_path("models/yolov8/yolov8n.pt")
+        if zonas_path is None:
+            zonas_path = get_bundled_resource_path("data/zonas/zonas.json")
+
         self.model = YOLO(model_path)
         self.zonas = self.load_zonas(zonas_path)
 
