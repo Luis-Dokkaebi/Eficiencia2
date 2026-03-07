@@ -35,9 +35,15 @@ except Exception as e:
 
 # Data files to include
 datas = [
-    ('models/yolov8/yolov8n.pt', 'models/yolov8'),
+    ('yolov8n.pt', 'models/yolov8'),
     ('.env.example', '.'),
     ('src/detection', 'src/detection'),
+    ('data/zonas/zonas.json', 'data/zonas'),
+]
+
+# Exclude large unused modules to avoid 4GB limit on executable size
+excludes_list = [
+    'torchvision', 'torchaudio', 'matplotlib', 'PyQt5', 'PySide2', 'tkinter', 'tensorboard'
 ]
 
 a = Analysis(
@@ -49,7 +55,7 @@ a = Analysis(
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=[],
+    excludes=excludes_list,
     win_no_prefer_redirects=False,
     win_private_assemblies=False,
     cipher=block_cipher,
@@ -68,7 +74,7 @@ exe = EXE(
     name='TrackingSystem',
     debug=False,
     bootloader_ignore_signals=False,
-    strip=False,
+    strip=True,
     upx=True,
     upx_exclude=[],
     runtime_tmpdir=None,

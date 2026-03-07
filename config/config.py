@@ -3,7 +3,12 @@ import json
 from dotenv import load_dotenv
 
 # Load environment variables from .env file
-load_dotenv()
+try:
+    from src.paths import get_bundled_resource_path
+    dotenv_path = get_bundled_resource_path('.env.example')
+    load_dotenv(dotenv_path=dotenv_path)
+except ImportError:
+    load_dotenv()
 
 def get_env(key, default, cast=None):
     value = os.getenv(key)
