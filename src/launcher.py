@@ -3,8 +3,9 @@ import sys
 import os
 import time
 
-# Ensure root is in path so we can import src modules
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+# Ensure root is in path so we can import src modules when running as script
+if not getattr(sys, 'frozen', False):
+    sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 def start_api():
     """Starts the Uvicorn API server."""
