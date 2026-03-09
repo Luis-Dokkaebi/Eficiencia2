@@ -7,6 +7,13 @@ block_cipher = None
 
 # Hidden imports for critical dependencies
 hidden_imports = [
+    'src',
+    'src.api.main',
+    'src.main',
+    'src.recognition.face_recognizer',
+    'src.auth.security',
+    'passlib',
+    'jose',
     'uvicorn.loops.auto',
     'uvicorn.protocols.http.auto',
     'uvicorn.lifespan.on',
@@ -44,7 +51,7 @@ datas = [
 
 a = Analysis(
     ['src/launcher.py'],
-    pathex=[],
+    pathex=['.'],
     binaries=[],
     datas=datas,
     hiddenimports=hidden_imports,
@@ -60,25 +67,32 @@ a = Analysis(
 
 pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
 
-# Single Executable Mode
+# Build as a directory to avoid single-file archive size limit (struct.error)
 exe = EXE(
     pyz,
     a.scripts,
-    a.binaries,
-    a.zipfiles,
-    a.datas,
     [],
+    exclude_binaries=True,
     name='TrackingSystem',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
     upx=True,
-    upx_exclude=[],
-    runtime_tmpdir=None,
     console=True, # Mantenemos la consola activa para depurar
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+)
+
+coll = COLLECT(
+    exe,
+    a.binaries,
+    a.zipfiles,
+    a.datas,
+    strip=False,
+    upx=True,
+    upx_exclude=[],
+    name='TrackingSystem',
 )
